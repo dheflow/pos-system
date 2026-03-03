@@ -1,0 +1,122 @@
+@use '../../styles/variables' as *;
+
+.wrapper {
+  position: relative;
+}
+
+.iconBtn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  color: $gray-700;
+  transition: all $transition-fast;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-900;
+  }
+}
+
+// Dropdown
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -10px;
+  width: 300px;
+  background: $white;
+  border-radius: $radius-lg;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 2px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid $gray-200;
+  z-index: 200;
+  overflow: hidden;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdownHeader {
+  padding: $space-4 $space-5;
+  border-bottom: 1px solid $gray-100;
+}
+
+.dropdownTitle {
+  font-family: $font-heading;
+  font-size: $fs-md;
+  font-weight: 700;
+  color: $gray-900;
+}
+
+// Settings list
+.settingsList {
+  padding: $space-2 0;
+}
+
+.settingItem {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-5;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $gray-50;
+  }
+}
+
+.settingIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-md;
+  background: $gray-100;
+  color: $gray-600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.settingContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.settingLabel {
+  font-size: 12px;
+  color: $gray-500;
+  font-weight: 500;
+}
+
+.settingValue {
+  font-size: $fs-sm;
+  color: $gray-900;
+  font-weight: 600;
+}
+
+// Footer
+.dropdownFooter {
+  padding: $space-3 $space-5;
+  border-top: 1px solid $gray-100;
+  text-align: center;
+}
+
+.footerText {
+  font-size: 11px;
+  color: $gray-400;
+}

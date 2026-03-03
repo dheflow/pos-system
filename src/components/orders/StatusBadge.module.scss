@@ -1,0 +1,26 @@
+@use '../../styles/variables' as *;
+
+.badge {
+  display: inline-block;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  font-size: $fs-xs;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+}
+
+.preparing {
+  background: $status-preparing-bg;
+  color: $status-preparing;
+}
+
+.ready {
+  background: $status-ready-bg;
+  color: $status-ready;
+}
+
+.pending {
+  background: $status-pending-bg;
+  color: $status-pending;
+}

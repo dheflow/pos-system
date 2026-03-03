@@ -1,0 +1,175 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+
+.card {
+  background: $white;
+  border-radius: $radius-lg;
+  padding: $space-6;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  transition: all $transition-fast;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-lg;
+  }
+
+  &.updating {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &.available {
+    border-color: rgba($success, 0.2);
+  }
+
+  &.occupied {
+    border-color: rgba($danger, 0.2);
+    background: #fef8f8;
+  }
+
+  &.reserved {
+    border-color: rgba($warning, 0.2);
+    background: #fffcf5;
+  }
+
+  &.maintenance {
+    border-color: rgba($gray-400, 0.2);
+    background: $gray-50;
+  }
+
+  @include mobile {
+    padding: $space-4;
+    gap: $space-3;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.roomIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, #fff5e0, #ffe8b8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $fs-xl;
+}
+
+.statusBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeavailable {
+  background: $success-light;
+  color: $success;
+}
+
+.badgeoccupied {
+  background: $danger-light;
+  color: $danger;
+}
+
+.badgereserved {
+  background: $warning-light;
+  color: $warning;
+}
+
+.badgemaintenance {
+  background: $gray-200;
+  color: $gray-600;
+}
+
+.roomName {
+  font-family: $font-heading;
+  font-size: $fs-xl;
+  font-weight: 700;
+  color: $gray-900;
+}
+
+.roomDesc {
+  font-size: $fs-sm;
+  color: $gray-500;
+  line-height: 1.5;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-3 0;
+  border-top: 1px solid $gray-100;
+  border-bottom: 1px solid $gray-100;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $fs-sm;
+  color: $gray-600;
+
+  svg {
+    color: $gray-400;
+  }
+}
+
+.actionBtn {
+  width: 100%;
+  padding: $space-3;
+  border-radius: $radius-md;
+  font-size: $fs-base;
+  font-weight: 600;
+  transition: all $transition-fast;
+  color: $white;
+  margin-top: auto;
+}
+
+.btnavailable {
+  background: $primary;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-1px);
+  }
+}
+
+.btnoccupied {
+  background: $danger;
+
+  &:hover {
+    background: color.adjust($danger, $lightness: -8%);
+    transform: translateY(-1px);
+  }
+}
+
+.btnreserved {
+  background: $warning;
+
+  &:hover {
+    background: color.adjust($warning, $lightness: -8%);
+    transform: translateY(-1px);
+  }
+}
+
+.btnmaintenance {
+  background: $gray-500;
+
+  &:hover {
+    background: $gray-600;
+    transform: translateY(-1px);
+  }
+}

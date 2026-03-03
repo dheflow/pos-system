@@ -1,0 +1,143 @@
+@use '../../styles/variables' as *;
+
+.card {
+  background: $white;
+  border-radius: $radius-lg;
+  padding: $space-5;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+  transition: all $transition-fast;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-lg;
+  }
+
+  &.updating {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &.available {
+    border-color: rgba($success, 0.3);
+
+    &:hover {
+      border-color: $success;
+    }
+
+    .tableNumber {
+      color: $success;
+      background: $success-light;
+    }
+  }
+
+  &.occupied {
+    border-color: rgba($danger, 0.3);
+    background: #fef8f8;
+
+    &:hover {
+      border-color: $danger;
+    }
+
+    .tableNumber {
+      color: $danger;
+      background: $danger-light;
+    }
+  }
+
+  &.reserved {
+    border-color: rgba($warning, 0.3);
+    background: #fffcf5;
+
+    &:hover {
+      border-color: $warning;
+    }
+
+    .tableNumber {
+      color: $warning;
+      background: $warning-light;
+    }
+  }
+
+  &.maintenance {
+    border-color: rgba($gray-400, 0.3);
+    background: $gray-50;
+
+    &:hover {
+      border-color: $gray-500;
+    }
+
+    .tableNumber {
+      color: $gray-600;
+      background: $gray-200;
+    }
+  }
+}
+
+.tableNumber {
+  font-family: $font-heading;
+  font-size: $fs-3xl;
+  font-weight: 800;
+  width: 72px;
+  height: 72px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include mobile {
+    width: 60px;
+    height: 60px;
+    font-size: $fs-2xl;
+  }
+}
+
+.tableInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+}
+
+.capacity {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $fs-sm;
+  color: $gray-500;
+}
+
+.statusBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeavailable {
+  background: $success-light;
+  color: $success;
+}
+
+.badgeoccupied {
+  background: $danger-light;
+  color: $danger;
+}
+
+.badgereserved {
+  background: $warning-light;
+  color: $warning;
+}
+
+.badgemaintenance {
+  background: $gray-200;
+  color: $gray-600;
+}

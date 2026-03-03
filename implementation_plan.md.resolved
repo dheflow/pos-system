@@ -1,0 +1,212 @@
+# POS System — Full Page Implementation
+
+Membangun semua halaman POS system yang masih placeholder (Dashboard, Menu, Meja, Ruang VIP, Penjualan) menggunakan design system dan pola yang sudah ada di halaman Pesanan.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Schema Changes**: Akan menambah 2 model baru (`Table`, `VIPRoom`) di Prisma schema dan menjalankan `prisma db push`. Pastikan PostgreSQL running dan `DATABASE_URL` sudah benar di [.env](file:///e:/Project%20Individual/POS-system/.env).
+
+> [!NOTE]
+> **Design Consistency**: Semua halaman akan mengikuti design pattern yang sudah ada — white cards, green primary (#2D8C4E), stat cards di atas, content grid di bawah, SCSS modules dengan shared variables.
+
+---
+
+## Proposed Changes
+
+### 1. Prisma Schema Updates
+
+#### [MODIFY] [schema.prisma](file:///e:/Project%20Individual/POS-system/prisma/schema.prisma)
+
+Tambah 2 model baru:
+
+```prisma
+model Table {
+  id        String      @id @default(cuid())
+  number    Int         @unique
+  capacity  Int
+  status    TableStatus @default(AVAILABLE)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  @@map("tables")
+}
+
+model VIPRoom {
+  id        String        @id @default(cuid())
+  name      String        @unique
+  capacity  Int
+  pricePerHour Float
+  status    VIPRoomStatus @default(AVAILABLE)
+  description  String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  @@map("vip_rooms")
+}
+
+enum TableStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+  MAINTENANCE
+}
+
+enum VIPRoomStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+  MAINTENANCE
+}
+```
+
+#### [MODIFY] [seed.ts](file:///e:/Project%20Individual/POS-system/prisma/seed.ts)
+
+Tambah seed data untuk tables (20 meja) dan VIP rooms (5 ruangan)
+
+---
+
+### 2. Server Actions
+
+#### [NEW] [dashboard.ts](file:///e:/Project%20Individual/POS-system/src/actions/dashboard.ts)
+
+- `getDashboardStats()` — total revenue hari ini, total orders, rata2 order value, active orders
+- `getRecentOrders()` — 5 pesanan terakhir
+- `getRevenueByHour()` — revenue per jam untuk chart
+
+#### [NEW] [menu.ts](file:///e:/Project%20Individual/POS-system/src/actions/menu.ts)
+
+- `getMenuItems(category?)` — list menu items, filter by category
+- `getMenuCategories()` — list unique categories
+- `createMenuItem(data)` — tambah menu item baru
+- `updateMenuItem(id, data)` — update menu item
+- `deleteMenuItem(id)` — hapus menu item
+- `toggleMenuAvailability(id)` — toggle available on/off
+
+#### [NEW] [tables.ts](file:///e:/Project%20Individual/POS-system/src/actions/tables.ts)
+
+- `getTables()` — list semua meja dengan status
+- `getTableStats()` — total available, occupied, reserved
+- `updateTableStatus(id, status)` — update status meja
+
+#### [NEW] [viprooms.ts](file:///e:/Project%20Individual/POS-system/src/actions/viprooms.ts)
+
+- `getVIPRooms()` — list semua VIP room
+- `getVIPRoomStats()` — total available, occupied, revenue
+- `updateVIPRoomStatus(id, status)` — update status room
+
+#### [NEW] [sales.ts](file:///e:/Project%20Individual/POS-system/src/actions/sales.ts)
+
+- `getSalesStats(period)` — total revenue, order count, avg value
+- `getSalesHistory(page, limit)` — completed orders with pagination
+- `getSalesByCategory()` — revenue breakdown per category
+
+---
+
+### 3. Shared Components
+
+#### [NEW] `src/components/shared/EmptyState.tsx` + [.module.scss](file:///e:/Project%20Individual/POS-system/src/app/pesanan/pesanan.module.scss)
+Reusable empty state component (icon + message + optional action)
+
+---
+
+### 4. Dashboard Page
+
+#### [MODIFY] [page.tsx](file:///e:/Project%20Individual/POS-system/src/app/dashboard/page.tsx)
+
+- 4 stat cards (Revenue Hari Ini, Total Pesanan, Rata-rata Pesanan, Pesanan Aktif)
+- Chart section: revenue per jam (bar chart sederhana pakai CSS)
+- Recent orders widget (5 terakhir dalam tabel)
+
+#### [NEW] `src/app/dashboard/dashboard.module.scss`
+#### [DELETE] [src/app/dashboard/placeholder.module.scss](file:///e:/Project%20Individual/POS-system/src/app/dashboard/placeholder.module.scss)
+
+---
+
+### 5. Menu Page 
+
+#### [MODIFY] [page.tsx](file:///e:/Project%20Individual/POS-system/src/app/menu/page.tsx)
+
+- Header + "Tambah Menu" button
+- Category tab filter (All, Seafood, Main Course, Pizza, dll)
+- Grid of MenuCard components
+- Toggle availability switch per item
+
+#### [NEW] `src/components/menu/MenuCard.tsx` + [.module.scss](file:///e:/Project%20Individual/POS-system/src/app/pesanan/pesanan.module.scss)
+Card untuk item menu: nama, harga, kategori, status available, toggle button
+
+#### [NEW] `src/app/menu/menu.module.scss`
+
+---
+
+### 6. Meja (Tables) Page
+
+#### [MODIFY] [page.tsx](file:///e:/Project%20Individual/POS-system/src/app/meja/page.tsx)
+
+- 3 stat cards (Tersedia, Terisi, Dipesan)
+- Grid of TableCard — visual meja dengan nomor dan status warna
+- Klik untuk ubah status
+
+#### [NEW] `src/components/tables/TableCard.tsx` + [.module.scss](file:///e:/Project%20Individual/POS-system/src/app/pesanan/pesanan.module.scss)
+Card meja: nomor, kapasitas, status badge, color-coded
+
+#### [NEW] `src/app/meja/meja.module.scss`
+
+---
+
+### 7. Ruang VIP Page
+
+#### [MODIFY] [page.tsx](file:///e:/Project%20Individual/POS-system/src/app/ruang-vip/page.tsx)
+
+- Stats cards (Tersedia, Terisi, Revenue)
+- Grid of VIPRoomCard — nama, kapasitas, harga/jam, status
+- Each room card has description, status toggle
+
+#### [NEW] `src/components/viproom/VIPRoomCard.tsx` + [.module.scss](file:///e:/Project%20Individual/POS-system/src/app/pesanan/pesanan.module.scss)
+
+#### [NEW] `src/app/ruang-vip/vip.module.scss`
+
+---
+
+### 8. Penjualan (Sales) Page
+
+#### [MODIFY] [page.tsx](file:///e:/Project%20Individual/POS-system/src/app/penjualan/page.tsx)
+
+- 3 stat cards (Total Revenue, Jumlah Transaksi, Rata-rata Transaksi)
+- Period filter (Hari Ini, Minggu Ini, Bulan Ini)
+- Sales table (tabel riwayat penjualan: order number, waktu, items, total amount, status)
+- Revenue by category breakdown (simple bar chart)
+
+#### [NEW] `src/components/sales/SalesTable.tsx` + [.module.scss](file:///e:/Project%20Individual/POS-system/src/app/pesanan/pesanan.module.scss)
+
+#### [NEW] `src/app/penjualan/penjualan.module.scss`
+
+---
+
+## Verification Plan
+
+### Automated Tests
+
+1. **Prisma schema sync**
+   ```bash
+   npx prisma db push
+   ```
+   
+2. **Seed data**
+   ```bash
+   npx tsx prisma/seed.ts
+   ```
+
+3. **Dev server**
+   ```bash
+   npm run dev
+   ```
+
+### Browser Verification
+
+Setelah dev server running, cek semua halaman berikut di browser:
+
+1. `http://localhost:3000/dashboard` — stat cards + chart + recent orders tampil
+2. `http://localhost:3000/menu` — grid menu items, category filter berfungsi
+3. `http://localhost:3000/meja` — grid meja dengan status warna
+4. `http://localhost:3000/ruang-vip` — card room VIP dengan detail
+5. `http://localhost:3000/penjualan` — tabel riwayat + stat cards
+6. `http://localhost:3000/pesanan` — tetap berfungsi seperti sebelumnya (regresi test)

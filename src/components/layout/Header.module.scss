@@ -1,0 +1,211 @@
+@use '../../styles/variables' as *;
+
+.header {
+  background: $white;
+  border-bottom: 1px solid $gray-200;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: $shadow-sm;
+}
+
+.headerInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 $space-6;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-6;
+
+  @include mobile {
+    padding: 0 $space-4;
+    height: 56px;
+  }
+}
+
+// Brand
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brandIcon {
+  font-size: $fs-2xl;
+}
+
+.brandText {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: $fs-lg;
+  color: $gray-900;
+
+  @include mobile {
+    font-size: $fs-md;
+  }
+}
+
+// Navigation
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  background: $gray-50;
+  border-radius: $radius-full;
+  padding: 4px;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.navLink {
+  padding: $space-2 $space-5;
+  border-radius: $radius-full;
+  font-size: $fs-base;
+  font-weight: 500;
+  color: $gray-600;
+  transition: all $transition-fast;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:hover {
+    color: $gray-900;
+    background: $gray-200;
+  }
+}
+
+.navLinkActive {
+  background: $white;
+  color: $gray-900;
+  box-shadow: $shadow-sm;
+}
+
+// Right Section
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-shrink: 0;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.iconBtn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  color: $gray-700;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-900;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: $radius-full;
+  background: $danger;
+  color: $white;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Profile
+.profile {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-1 $space-3 $space-1 $space-1;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-50;
+  }
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+  background: linear-gradient(135deg, $primary, $primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $white;
+}
+
+.profileName {
+  font-size: $fs-sm;
+  font-weight: 500;
+  color: $gray-700;
+}
+
+// Hamburger
+.hamburger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-md;
+  color: $gray-700;
+
+  @include mobile {
+    display: flex;
+  }
+}
+
+// Mobile Nav
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  padding: $space-2 $space-4 $space-4;
+  border-top: 1px solid $gray-200;
+  background: $white;
+
+  @include tablet-up {
+    display: none;
+  }
+}
+
+.mobileNavLink {
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  font-size: $fs-md;
+  font-weight: 500;
+  color: $gray-600;
+  text-decoration: none;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-50;
+    color: $gray-900;
+  }
+}
+
+.mobileNavLinkActive {
+  background: $success-light;
+  color: $primary;
+}

@@ -1,0 +1,34 @@
+@use '../../styles/variables' as *;
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: $space-8;
+}
+
+.content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+}
+
+.icon {
+  font-size: 4rem;
+  display: block;
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: $fs-3xl;
+  font-weight: 700;
+  color: $gray-900;
+}
+
+.description {
+  font-size: $fs-lg;
+  color: $gray-500;
+}

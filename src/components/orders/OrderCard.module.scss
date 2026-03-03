@@ -1,0 +1,203 @@
+@use '../../styles/variables' as *;
+
+.card {
+  background: $white;
+  border-radius: $radius-lg;
+  padding: $space-6;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &.updating {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  @include mobile {
+    padding: $space-4;
+    gap: $space-3;
+  }
+}
+
+// Header
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.orderId {
+  font-family: $font-heading;
+  font-size: $fs-md;
+  font-weight: 600;
+  color: $gray-900;
+}
+
+// Details + Timer
+.detailsRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-4;
+  flex: 1;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  font-size: $fs-sm;
+  color: $gray-600;
+
+  svg {
+    color: $gray-400;
+    flex-shrink: 0;
+  }
+}
+
+// Items Section
+.itemsSection {
+  border-top: 1px solid $gray-200;
+  padding-top: $space-3;
+}
+
+.itemsHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: $fs-xs;
+  font-weight: 600;
+  color: $gray-500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: $space-3;
+}
+
+.itemRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: $space-2 0;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid $gray-100;
+  }
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.itemName {
+  font-size: $fs-base;
+  font-weight: 500;
+  color: $gray-800;
+}
+
+.itemQty {
+  font-size: $fs-xs;
+  color: $gray-500;
+}
+
+.itemPrice {
+  font-size: $fs-base;
+  font-weight: 500;
+  color: $gray-800;
+  white-space: nowrap;
+}
+
+// Total
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $space-3;
+  border-top: 2px solid $gray-200;
+}
+
+.totalLabel {
+  font-size: $fs-md;
+  font-weight: 600;
+  color: $gray-800;
+}
+
+.totalAmount {
+  font-family: $font-heading;
+  font-size: $fs-xl;
+  font-weight: 700;
+  color: $gray-900;
+}
+
+// Actions
+.actions {
+  display: flex;
+  gap: $space-3;
+  align-items: center;
+  margin-top: $space-1;
+}
+
+.actionBtn {
+  flex: 1;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  font-size: $fs-base;
+  font-weight: 600;
+  transition: all $transition-fast;
+  color: $white;
+}
+
+.btnPreparing {
+  background: $status-preparing;
+
+  &:hover {
+    background: #d4911b;
+    transform: translateY(-1px);
+  }
+}
+
+.btnReady {
+  background: $status-ready;
+
+  &:hover {
+    background: #1e8c4e;
+    transform: translateY(-1px);
+  }
+}
+
+.btnPending {
+  background: $status-pending;
+
+  &:hover {
+    background: #cf6d17;
+    transform: translateY(-1px);
+  }
+}
+
+.viewDetailsBtn {
+  padding: $space-3 $space-4;
+  font-size: $fs-base;
+  font-weight: 500;
+  color: $gray-600;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+  white-space: nowrap;
+
+  &:hover {
+    background: $gray-50;
+    color: $gray-900;
+  }
+}

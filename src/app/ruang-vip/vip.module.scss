@@ -1,0 +1,68 @@
+@use '../../styles/variables' as *;
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $space-8 $space-6;
+
+  @include mobile {
+    padding: $space-4;
+  }
+}
+
+.pageHeader {
+  margin-bottom: $space-8;
+
+  @include mobile {
+    margin-bottom: $space-6;
+  }
+}
+
+.pageTitle {
+  font-family: $font-heading;
+  font-size: $fs-3xl;
+  font-weight: 700;
+  color: $gray-900;
+
+  @include mobile {
+    font-size: $fs-2xl;
+  }
+}
+
+.pageSubtitle {
+  font-size: $fs-base;
+  color: $gray-500;
+  margin-top: $space-1;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-5;
+  margin-bottom: $space-8;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+    margin-bottom: $space-6;
+  }
+}
+
+.roomGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-5;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $space-4;
+  }
+}

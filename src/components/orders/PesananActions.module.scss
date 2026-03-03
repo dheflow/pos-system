@@ -1,0 +1,53 @@
+@use '../../styles/variables' as *;
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.downloadBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  border: 1px solid $gray-300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $gray-600;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $gray-50;
+    border-color: $gray-400;
+    color: $gray-900;
+  }
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-5;
+  background: $primary;
+  color: $white;
+  border-radius: $radius-md;
+  font-size: $fs-base;
+  font-weight: 600;
+  transition: all $transition-fast;
+  white-space: nowrap;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba($primary, 0.3);
+  }
+
+  @include mobile {
+    padding: $space-3;
+
+    span {
+      display: none;
+    }
+  }
+}

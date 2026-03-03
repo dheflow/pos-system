@@ -1,0 +1,116 @@
+@use '../../styles/variables' as *;
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $space-8 $space-6;
+
+  @include mobile {
+    padding: $space-4;
+  }
+}
+
+.pageHeader {
+  margin-bottom: $space-8;
+
+  @include mobile {
+    margin-bottom: $space-6;
+  }
+}
+
+.pageTitle {
+  font-family: $font-heading;
+  font-size: $fs-3xl;
+  font-weight: 700;
+  color: $gray-900;
+
+  @include mobile {
+    font-size: $fs-2xl;
+  }
+}
+
+.pageSubtitle {
+  font-size: $fs-base;
+  color: $gray-500;
+  margin-top: $space-1;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-5;
+  margin-bottom: $space-6;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+  }
+}
+
+// Legend
+.legend {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  margin-bottom: $space-6;
+  padding: $space-4 $space-5;
+  background: $white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  flex-wrap: wrap;
+
+  @include mobile {
+    gap: $space-3;
+    padding: $space-3;
+  }
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $fs-sm;
+  color: $gray-700;
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: $radius-full;
+}
+
+.dotAvailable { background: $success; }
+.dotOccupied { background: $danger; }
+.dotReserved { background: $warning; }
+.dotMaintenance { background: $gray-400; }
+
+.legendHint {
+  font-size: $fs-xs;
+  color: $gray-400;
+  font-style: italic;
+  margin-left: auto;
+
+  @include mobile {
+    margin-left: 0;
+  }
+}
+
+// Table Grid
+.tableGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: $space-4;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+  }
+}
